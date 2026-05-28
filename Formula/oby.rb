@@ -2,7 +2,7 @@ class Oby < Formula
   desc "Live, per-agent activity feed for Claude Code"
   homepage "https://github.com/brcourt/oby"
   url "https://github.com/brcourt/oby/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "d9668a8fe077354f076f2483c30b633ecc1e2322e6fa7b0dbe1b50d6d1ce68d1"
+  sha256 "6e75ac100841ef4461b7a7f118805f5f4a2134cbfabc7396e4492135609780a8"
   license "MIT"
   head "https://github.com/brcourt/oby.git", branch: "main"
 
