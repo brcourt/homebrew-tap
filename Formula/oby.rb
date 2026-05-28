@@ -36,9 +36,13 @@ class Oby < Formula
 
   test do
     # `--version` exercises each binary's clap setup without touching any
-    # external resources (no socket, no PATH lookups).
+    # external resources (no socket, no PATH lookups). oby-hook in v0.1.0
+    # doesn't implement --version (it's a hand-rolled binary that reads
+    # JSON from stdin and never had a CLI parser); the install_receipt
+    # check below confirms it's at least present and executable.
     assert_match version.to_s, shell_output("#{bin}/oby --version")
-    assert_match version.to_s, shell_output("#{bin}/oby-hook --version")
     assert_match version.to_s, shell_output("#{bin}/oby-tee --version")
+    assert_predicate bin/"oby-hook", :exist?
+    assert_predicate bin/"oby-hook", :executable?
   end
 end
