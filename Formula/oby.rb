@@ -1,8 +1,8 @@
 class Oby < Formula
   desc "Live, per-agent activity feed for Claude Code"
   homepage "https://github.com/brcourt/oby"
-  url "https://github.com/brcourt/oby/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "6e75ac100841ef4461b7a7f118805f5f4a2134cbfabc7396e4492135609780a8"
+  url "https://github.com/brcourt/oby/releases/download/v0.2.2/oby-0.2.2.tar.gz"
+  sha256 "0b97360731e8a2ee66cdb03cf5e8f83f38eb3ed7fd381a8b5b97716adfaa9523"
   license "MIT"
   head "https://github.com/brcourt/oby.git", branch: "main"
 
@@ -23,26 +23,27 @@ class Oby < Formula
       Next steps:
         1. Tell Claude Code about the hook:
              oby install
-           This writes Pre/Post/Failure tool-use hooks (Bash, Read) and a
-           SubagentStop entry to ~/.claude/settings.json.
+           This writes Pre/Post/Failure tool-use hooks (Bash, Read), a
+           SubagentStop entry, and (v0.2+) hooks for the additional bash
+           rewrite patterns to ~/.claude/settings.json.
         2. Launch claude inside the wrapper:
              oby claude
            Press Ctrl-G to toggle between claude and the activity feed.
 
       Plain `claude` (no wrapper) still works — oby-hook env-gates itself
       and no-ops outside a wrapped session.
+
+      v0.2.2 adds configurable context windows for the [stdout-pre-grep] /
+      [stdout-pre-head] / [stdout-pre-tail] chunks. Tune via env vars:
+        OBS_GREP_BEFORE_LINES  OBS_GREP_AFTER_LINES
+        OBS_HEAD_PEEK_LINES    OBS_TAIL_PEEK_LINES
+      Each defaults to 3.
     EOS
   end
 
   test do
-    # `--version` exercises each binary's clap setup without touching any
-    # external resources (no socket, no PATH lookups). oby-hook in v0.1.0
-    # doesn't implement --version (it's a hand-rolled binary that reads
-    # JSON from stdin and never had a CLI parser); the install_receipt
-    # check below confirms it's at least present and executable.
     assert_match version.to_s, shell_output("#{bin}/oby --version")
+    assert_match version.to_s, shell_output("#{bin}/oby-hook --version")
     assert_match version.to_s, shell_output("#{bin}/oby-tee --version")
-    assert_predicate bin/"oby-hook", :exist?
-    assert_predicate bin/"oby-hook", :executable?
   end
 end
